@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Spyware Simulation Dashboard
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <header>
+
+            <div>
+
+                <h1>
+                    Spyware Simulation Dashboard
+                </h1>
+
+                <p>
+                    Local C2 Telemetry Monitoring
+                </p>
+
+            </div>
+
+            <div class="status">
+                ● C2 ONLINE
+            </div>
+
+        </header>
+
+
+        <section class="cards">
+
+            <div class="card">
+
+                <h3>
+                    Connected Agents
+                </h3>
+
+                <div class="value">
+                    {{ agent_count }}
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    Telemetry Records
+                </h3>
+
+                <div class="value">
+                    {{ total_records }}
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    Last Connection
+                </h3>
+
+                <div class="small-value">
+                    {{ last_connection }}
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h3>
+                    C2 Status
+                </h3>
+
+                <div class="online">
+                    ONLINE
+                </div>
+
+            </div>
+
+        </section>
+
+
+        {% if latest %}
+
+        <section class="latest-panel">
+
+            <h2>
+                Latest Agent
+            </h2>
+
+            <div class="latest-grid">
+
+                <div>
+
+                    <span class="label">
+                        Hostname
+                    </span>
+
+                    <span>
+                        {{ latest.hostname }}
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="label">
+                        Username
+                    </span>
+
+                    <span>
+                        {{ latest.username }}
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="label">
+                        Local IP
+                    </span>
+
+                    <span>
+                        {{ latest.local_ip }}
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="label">
+                        Operating System
+                    </span>
+
+                    <span>
+                        {{ latest.os_system }}
+                        {{ latest.os_release }}
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="label">
+                        CPU Usage
+                    </span>
+
+                    <span>
+                        {{ latest.cpu_usage }}%
+                    </span>
+
+                </div>
+
+
+                <div>
+
+                    <span class="label">
+                        RAM Usage
+                    </span>
+
+                    <span>
+                        {{ latest.ram_usage }}%
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <section class="table-panel">
+
+            <div class="table-title">
+
+                <h2>
+                    Telemetry History
+                </h2>
+
+                <button
+                    onclick="location.reload()"
+                >
+                    Refresh
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>
+                                Received
+                            </th>
+
+                            <th>
+                                Hostname
+                            </th>
+
+                            <th>
+                                Username
+                            </th>
+
+                            <th>
+                                OS
+                            </th>
+
+                            <th>
+                                IP
+                            </th>
+
+                            <th>
+                                CPU
+                            </th>
+
+                            <th>
+                                RAM
+                            </th>
+
+                            <th>
+                                Agent ID
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                        <tr>
+
+                            <td>
+                                {{ record.id }}
+                            </td>
+
+                            <td>
+                                {{ record.received_at }}
+                            </td>
+
+                            <td>
+                                {{ record.hostname }}
+                            </td>
+
+                            <td>
+                                {{ record.username }}
+                            </td>
+
+                            <td>
+                                {{ record.os_system }}
+                                {{ record.os_release }}
+                            </td>
+
+                            <td>
+                                {{ record.local_ip }}
+                            </td>
+
+                            <td>
+                                {{ record.cpu_usage }}%
+                            </td>
+
+                            <td>
+                                {{ record.ram_usage }}%
+                            </td>
+
+                            <td class="agent-id">
+                                {{ record.agent_id }}
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="9"
+                                class="empty"
+                            >
+                                No telemetry data available.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <footer>
+
+            Authorized Cybersecurity Lab Simulation
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+logs/*.log
+data/*.db
+agent/agent_id.txt
+
+.env
+.vscode/
+.idea/
